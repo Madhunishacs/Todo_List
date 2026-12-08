@@ -66,5 +66,4 @@ The objective of this project is to understand JavaScript DOM manipulation, even
 
 **Madhunisha Sashikkumar**
 
-Full Stack Web Development Internship  
-**InternCircle – Project 02**
+
