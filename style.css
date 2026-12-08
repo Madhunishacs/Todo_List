@@ -1,0 +1,193 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffe0ec, #d9d5ff);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 700px;
+    background: white;
+    border-radius: 35px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(100, 70, 150, 0.15);
+}
+
+header {
+    padding: 38px;
+    color: white;
+    background: linear-gradient(110deg, #ff659b, #ffb45e, #8852ed);
+    border-bottom: 9px solid transparent;
+    border-image: linear-gradient(to right, #ff4d91, #ffbd42, #38c9a2, #4388ff, #9650ef) 1;
+}
+
+header h1 {
+    font-size: 42px;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 23px;
+}
+
+main {
+    padding: 32px 36px;
+}
+
+#form {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+#text {
+    flex: 1;
+    min-width: 0;
+    padding: 20px;
+    font-size: 19px;
+    border: 2px solid #e5e0f5;
+    border-radius: 20px;
+    outline: none;
+    background: #faf9ff;
+}
+
+#text:focus {
+    border-color: #9259ef;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+#form button {
+    background: #9055ed;
+    color: white;
+    padding: 18px 28px;
+    border-radius: 22px;
+}
+
+button:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.filter {
+    padding: 12px 24px;
+    border-radius: 30px;
+    background: #f0edfa;
+    color: #77728e;
+}
+
+.filter.active {
+    background: #4285f4;
+    color: white;
+}
+
+#list {
+    list-style: none;
+}
+
+#list:empty::before {
+    content: "No tasks yet. Type one above and press Enter.";
+    display: block;
+    padding: 35px 24px;
+    border: 2px dashed #e5d9ed;
+    border-radius: 18px;
+    background: #fff0f6;
+    color: #77728e;
+    font-size: 19px;
+}
+
+#list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: #faf8ff;
+    border-radius: 15px;
+    color: #403956;
+}
+
+#list li span {
+    flex: 1;
+    overflow-wrap: anywhere;
+    font-size: 17px;
+}
+
+#list li.done span {
+    text-decoration: line-through;
+    color: #aaa;
+}
+
+#list li button {
+    padding: 9px 12px;
+    border-radius: 12px;
+    color: white;
+    background: #9055ed;
+}
+
+#list li button[data-action="delete"] {
+    background: #ff7196;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 25px 36px;
+    border-top: 2px solid #f0edf5;
+}
+
+#count {
+    color: #35b99c;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+#clear {
+    background: #ffdbb6;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 25px;
+}
+
+@media (max-width: 500px) {
+    header h1 {
+        font-size: 32px;
+    }
+
+    main {
+        padding: 22px;
+    }
+
+    #form {
+        flex-direction: column;
+    }
+
+    footer {
+        padding: 20px;
+    }
+}
