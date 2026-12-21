@@ -1,49 +1,71 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My To-Do List</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="app.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5dabf" />
+  <meta name="description" content="Flowly — a calm, beautifully organized space to plan your day, focus, and grow." />
+  <title>Flowly — Make every day count</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="Flowly home"><span class="brand-mark">f</span><span>flowly<span class="brand-dot">.</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-link" data-view="tasks"><span class="nav-icon">✓</span> My tasks <span class="nav-count" id="navTaskCount">0</span></button>
+        <button class="nav-link" data-view="calendar"><span class="nav-icon">▦</span> Calendar</button>
+        <button class="nav-link" data-view="focus"><span class="nav-icon">◷</span> Focus room</button>
+        <button class="nav-link" data-view="habits"><span class="nav-icon">✳</span> Habits</button>
+        <button class="nav-link" data-view="notes"><span class="nav-icon">▤</span> Notes</button>
+        <button class="nav-link" data-view="insights"><span class="nav-icon">↗</span> Insights</button>
+      </nav>
+      <div class="sidebar-quote">
+        <span class="quote-mark">“</span>
+        <p>Small steps every day add up to big change.</p>
+        <span class="quote-by">A GENTLE REMINDER</span>
+      </div>
+      <div class="profile-mini"><div class="avatar">M</div><div><strong>My workspace</strong><small>Personal space</small></div><span class="profile-more">•••</span></div>
+    </aside>
 
-    <div class="container">
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbName">Overview</strong></div>
+        <div class="top-actions"><span class="today-chip" id="todayChip"></span><button class="icon-button" id="themeButton" title="Toggle theme" aria-label="Toggle theme">☼</button><div class="avatar avatar-small">M</div></div>
+      </header>
 
-        <header>
-            <h1>My To-Do List</h1>
-            <p>Add it, tick it, done.</p>
-        </header>
+      <section class="view active-view" id="overviewView">
+        <div class="welcome-row"><div><div class="eyebrow">YOUR PERSONAL PRODUCTIVITY SPACE</div><h1>Make room for <em>progress.</em></h1><p class="subheading">A little planning goes a long way. Let's make today count.</p></div><button class="primary-button" data-open-add>＋ Add a task</button></div>
+        <section class="hero-card"><div class="hero-copy"><span class="hero-kicker">A FRESH START, EVERY DAY</span><h2>Plan with purpose.<br><em>Grow at your pace.</em></h2><p>Focus on what matters, celebrate the little wins, and build a routine that feels like you.</p><button class="cream-button" data-view-link="focus">Enter focus room <span>↗</span></button></div><div class="hero-art" aria-hidden="true"><div class="sun-disc"></div><div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div><div class="art-leaf leaf-three"></div><div class="art-book book-back"></div><div class="art-book book-front"></div><div class="art-note">one thing<br>at a time<span>✦</span></div></div></section>
+        <div class="stats-grid"><article class="stat-card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon burgundy">✓</span></div><strong id="completedStat">0</strong><small><span class="stat-trend">↗</span> Keep your momentum going</small><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article><article class="stat-card"><div class="stat-top"><span>Tasks remaining</span><span class="stat-icon green">◷</span></div><strong id="remainingStat">0</strong><small>One step at a time</small><div class="progress-track"><span id="taskProgress"></span></div></article><article class="stat-card"><div class="stat-top"><span>Focus sessions</span><span class="stat-icon sand">✳</span></div><strong id="focusStat">0</strong><small>Sessions completed here</small><div class="focus-dots"><i></i><i></i><i></i><i></i><i></i></div></article><article class="stat-card"><div class="stat-top"><span>Habit check-ins</span><span class="stat-icon pale">♧</span></div><strong id="habitStat">0</strong><small>Little wins build consistency</small><div class="habit-spark">⌁⌁⌁⌁⌁</div></article></div>
+        <div class="content-grid"><section class="panel task-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR PRIORITIES</div><h3>Today's tasks</h3></div><button class="text-button" data-view-link="tasks">View all ↗</button></div><div id="overviewTasks" class="task-list compact-list"></div><div class="empty-state small-empty" id="overviewEmpty"><span>✦</span><strong>A clear page, a fresh start.</strong><small>Add a task to begin your day.</small></div><button class="add-inline" data-open-add>＋ Add another task</button></section>
+          <section class="panel goal-panel"><div class="panel-heading"><div><div class="eyebrow">KEEP YOUR EYE ON IT</div><h3>Current goals</h3></div><button class="text-button" data-view-link="insights">See insights ↗</button></div><div class="goal-item"><div class="goal-symbol">↗</div><div class="goal-info"><strong>Make time for learning</strong><div class="goal-track"><span style="width:65%"></span></div></div><b>65%</b></div><div class="goal-item"><div class="goal-symbol green-symbol">✿</div><div class="goal-info"><strong>Build a steady routine</strong><div class="goal-track"><span style="width:40%"></span></div></div><b>40%</b></div><div class="goal-item"><div class="goal-symbol sand-symbol">▱</div><div class="goal-info"><strong>Finish personal project</strong><div class="goal-track"><span style="width:80%"></span></div></div><b>80%</b></div><div class="goal-note">“Progress, not perfection.”</div></section></div>
+      </section>
 
-        <main>
-            <form id="form">
-                <input
-                    type="text"
-                    id="text"
-                    placeholder="Enter your task..."
-                    autocomplete="off"
-                >
-                <button type="submit">Add task</button>
-            </form>
+      <section class="view" id="tasksView"><div class="page-heading"><div><div class="eyebrow">MAKE IT HAPPEN</div><h1>My <em>tasks.</em></h1><p class="subheading">Every little thing you finish is a win.</p></div><button class="primary-button" data-open-add>＋ New task</button></div><div class="panel task-workspace"><div class="task-toolbar"><div class="filter-tabs"><button class="filter-tab active" data-filter="all">All <span id="allCount">0</span></button><button class="filter-tab" data-filter="active">To do <span id="activeCount">0</span></button><button class="filter-tab" data-filter="done">Completed <span id="doneCount">0</span></button></div><button class="quiet-button" id="clearCompleted">Clear completed</button></div><div id="fullTaskList" class="task-list"></div><div class="empty-state" id="taskEmpty"><span>✦</span><strong>Nothing on your list just yet.</strong><small>Add a task and give your day some direction.</small><button class="primary-button" data-open-add>＋ Create your first task</button></div></div></section>
 
-            <div class="filters">
-                <button class="filter active" data-filter="all">All</button>
-                <button class="filter" data-filter="active">Active</button>
-                <button class="filter" data-filter="done">Done</button>
-            </div>
+      <section class="view" id="calendarView"><div class="page-heading"><div><div class="eyebrow">SEE THE BIG PICTURE</div><h1>Your <em>calendar.</em></h1><p class="subheading">A simple view of the days ahead.</p></div><button class="primary-button" data-open-add>＋ Add a task</button></div><div class="panel calendar-panel"><div class="calendar-head"><button class="round-button" id="prevMonth">‹</button><h3 id="calendarMonth"></h3><button class="round-button" id="nextMonth">›</button></div><div class="calendar-grid" id="calendarGrid"></div><div class="calendar-legend"><span><i class="legend-dot today-dot"></i> Today</span><span><i class="legend-dot task-dot"></i> Has tasks</span></div><div class="selected-day"><h3 id="selectedDateTitle">Tasks for today</h3><div id="calendarTasks" class="task-list"></div></div></div></section>
 
-            <ul id="list"></ul>
+      <section class="view" id="focusView"><div class="page-heading"><div><div class="eyebrow">SLOW DOWN TO FOCUS</div><h1>Focus <em>room.</em></h1><p class="subheading">One thing at a time. You've got this.</p></div></div><div class="focus-layout"><section class="panel focus-card"><div class="eyebrow">POMODORO SESSION</div><div class="focus-mode-tabs"><button class="focus-mode active" data-minutes="25">Focus · 25 min</button><button class="focus-mode" data-minutes="5">Short break · 5 min</button><button class="focus-mode" data-minutes="15">Long break · 15 min</button></div><div class="timer-wrap"><svg class="timer-ring" viewBox="0 0 240 240"><circle class="ring-bg" cx="120" cy="120" r="105"></circle><circle class="ring-progress" id="timerProgress" cx="120" cy="120" r="105"></circle></svg><div class="timer-text"><strong id="timerDisplay">25:00</strong><span id="timerLabel">READY WHEN YOU ARE</span></div></div><div class="timer-controls"><button class="primary-button" id="timerStart">Start focus</button><button class="quiet-button" id="timerReset">Reset</button></div><p class="focus-tip">✦ Put distractions aside. This time is yours.</p></section><aside class="panel focus-side"><div class="eyebrow">A SMALL INTENTION</div><h3>What will you focus on?</h3><textarea id="focusIntention" placeholder="e.g. Finish the first draft of my project..." maxlength="140"></textarea><div class="focus-session-count"><span>Completed sessions</span><strong id="focusSessionCount">0</strong></div><div class="focus-quote">“The secret of getting ahead is getting started.”<small>— Mark Twain</small></div></aside></div></section>
 
-        </main>
+      <section class="view" id="habitsView"><div class="page-heading"><div><div class="eyebrow">SHOW UP FOR YOURSELF</div><h1>Little <em>habits.</em></h1><p class="subheading">Small actions make a life. Check in with yourself today.</p></div></div><div class="habit-grid"><article class="habit-card"><div class="habit-illustration water">◉</div><div class="habit-card-head"><div><h3>Drink water</h3><p>Stay refreshed and hydrated.</p></div><span class="habit-count" id="waterCount">0/8</span></div><div class="habit-progress"><span id="waterProgress"></span></div><div class="habit-actions"><button class="quiet-button" data-habit="water" data-delta="-1">−</button><button class="primary-button small-primary" data-habit="water" data-delta="1">＋ Add glass</button></div></article><article class="habit-card"><div class="habit-illustration move">✿</div><div class="habit-card-head"><div><h3>Move your body</h3><p>A little movement goes far.</p></div><span class="habit-count" id="moveCount">0/3</span></div><div class="habit-progress"><span id="moveProgress"></span></div><div class="habit-actions"><button class="quiet-button" data-habit="move" data-delta="-1">−</button><button class="primary-button small-primary" data-habit="move" data-delta="1">＋ Add session</button></div></article><article class="habit-card"><div class="habit-illustration read">▤</div><div class="habit-card-head"><div><h3>Read a little</h3><p>Make space for new ideas.</p></div><span class="habit-count" id="readCount">0/30</span></div><div class="habit-progress"><span id="readProgress"></span></div><div class="habit-actions"><button class="quiet-button" data-habit="read" data-delta="-5">−</button><button class="primary-button small-primary" data-habit="read" data-delta="5">＋ Add 5 min</button></div></article></div><p class="habit-footnote">Your check-ins are saved on this device and reset when you choose a new day.</p></section>
 
-        <footer>
-            <p id="count">0 tasks left</p>
-            <button id="clear">Clear completed</button>
-        </footer>
+      <section class="view" id="notesView"><div class="page-heading"><div><div class="eyebrow">THOUGHTS, REMINDERS & IDEAS</div><h1>Little <em>notes.</em></h1><p class="subheading">A place to leave a thought before it slips away.</p></div></div><div class="notes-create panel"><input id="noteTitle" type="text" maxlength="50" placeholder="Give your note a title..." aria-label="Note title"><textarea id="noteBody" maxlength="500" placeholder="Write a thought, an idea, a reminder..."></textarea><div class="notes-create-foot"><span>Keep it simple. Keep it yours.</span><button class="primary-button" id="saveNote">Save note ↗</button></div></div><div class="notes-grid" id="notesGrid"></div><div class="empty-state" id="notesEmpty"><span>✎</span><strong>Your notes will live here.</strong><small>Capture an idea whenever it finds you.</small></div></section>
 
-    </div>
+      <section class="view" id="insightsView"><div class="page-heading"><div><div class="eyebrow">NOTICE HOW FAR YOU'VE COME</div><h1>Your <em>insights.</em></h1><p class="subheading">A little reflection can make the next step clearer.</p></div></div><div class="stats-grid insight-stats"><article class="stat-card"><span>Tasks completed</span><strong id="insightCompleted">0</strong><small>All-time completed tasks</small></article><article class="stat-card"><span>Completion rate</span><strong id="completionRate">0%</strong><small>Of all tasks created</small></article><article class="stat-card"><span>Focus sessions</span><strong id="insightFocus">0</strong><small>Finished focus sessions</small></article></div><div class="panel reflection-panel"><div class="eyebrow">A NOTE TO YOUR FUTURE SELF</div><h2>Keep going. You're building something.</h2><p>Productivity isn't about filling every minute. It's about making time for the things that matter to you.</p><div class="reflection-line"></div><span>FLOWLY · YOUR SPACE TO GROW</span></div></section>
 
+      <footer class="footer"><span>FLOWLY<span class="brand-dot">.</span></span><span>Made for slower mornings and meaningful progress.</span><span>© <span id="year"></span></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="taskModal" aria-hidden="true"><form class="modal" id="taskForm"><button type="button" class="modal-close" id="closeModal" aria-label="Close">×</button><div class="eyebrow">MAKE A PLAN</div><h2>Add a new task<span class="brand-dot">.</span></h2><label for="taskText">What needs doing?</label><input id="taskText" type="text" maxlength="120" placeholder="e.g. Work on my portfolio" required><div class="form-row"><div><label for="taskDate">Due date</label><input id="taskDate" type="date"></div><div><label for="taskPriority">Priority</label><select id="taskPriority"><option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option></select></div></div><div class="modal-actions"><button type="button" class="quiet-button" id="cancelModal">Cancel</button><button type="submit" class="primary-button">Save task ↗</button></div></form></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

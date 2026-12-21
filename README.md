@@ -1,69 +1,34 @@
-# 📝 Interactive To-Do List
+# Flowly — Personal Productivity Workspace
 
-An interactive and user-friendly To-Do List web application developed using HTML, CSS, and JavaScript.
+Flowly is a responsive, browser-based productivity dashboard built with HTML, CSS and vanilla JavaScript. Its visual identity combines Bordeaux (`#6C151E`), forest green (`#0F3D3A`) and cream (`#F5DABF`).
 
-## 🌐 Live Demo
+## Features
+- Add, complete, delete and filter tasks
+- Optional due dates and task priorities
+- Task counters and completion insights
+- Calendar view with tasks grouped by due date
+- Pomodoro focus timer with focus, short-break and long-break modes
+- Daily habit check-ins for water, movement and reading
+- Create and delete sticky notes
+- Light/dark theme toggle
+- Responsive layout for desktop, tablet and mobile
+- Data persistence with browser LocalStorage
 
-[**Click Here to View Live Website**]
-(https://Madhunishacs.github.io/Todo_List/)
+## Run locally
+1. Download and extract the ZIP.
+2. Open the `Flowly` folder in Visual Studio Code.
+3. Open `index.html` with the VS Code Live Server extension, or double-click `index.html` to open it in a browser.
+4. Start adding tasks. Your data is saved in the browser on that device.
 
-## 💻 GitHub Repository
+## Project files
+- `index.html` — page structure and application views
+- `style.css` — responsive styling and colour theme
+- `script.js` — task management, LocalStorage, calendar, notes, habits and timer logic
 
-[**View Source Code on GitHub**]
-(https://github.com/Madhunishacs/Todo_List)
+## How data is saved
+The app stores its workspace as JSON in LocalStorage under the key `flowly_workspace_v1`. It uses `JSON.stringify()` when saving and `JSON.parse()` inside a `try/catch` when loading. Task text and note content are inserted as text-safe escaped content rather than trusted HTML.
 
-## ✨ Features
-
-- Add new tasks
-- Mark tasks as completed
-- Undo completed tasks
-- Delete tasks
-- Filter tasks by All, Active, and Done
-- Clear completed tasks
-- Display remaining task count
-- Save tasks using LocalStorage
-- Maintain tasks after refreshing the page
-- Validate empty task inputs
-
-## 🛠️ Technologies Used
-
-- HTML5
-- CSS3
-- JavaScript
-- Browser LocalStorage
-
-## 📂 Project Structure
-
-```text
-Project_2_Todo_List/
-│
-├── index.html
-├── style.css
-├── app.js
-└── README.md
-```
-
-## 🚀 How to Run
-
-1. Clone or download this repository.
-2. Open the project folder in Visual Studio Code.
-3. Open `index.html` using Live Server.
-4. Start adding and managing your tasks!
-
-## 💾 Data Storage
-
-This project uses browser LocalStorage to store tasks.
-
-- `JSON.stringify()` converts task data into a JSON string.
-- `JSON.parse()` retrieves the stored task data.
-- Tasks remain saved even after refreshing the browser.
-
-## 🎯 Project Objective
-
-The objective of this project is to understand JavaScript DOM manipulation, event handling, array operations, and browser LocalStorage through a practical web application.
-
-## 👩‍💻 Developed By
-
-**Madhunisha Sashikkumar**
-
-
+## Notes
+- This is a front-end project; no server or database is required.
+- LocalStorage is specific to the browser and device being used. Clearing browser site data will remove saved Flowly data.
+- The Google Fonts import requires an internet connection; the site remains usable with fallback fonts if it is unavailable.
